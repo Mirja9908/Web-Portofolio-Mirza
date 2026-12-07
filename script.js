@@ -38,23 +38,51 @@ document.addEventListener('DOMContentLoaded', () => {
     // ── 3. MOBILE MENU ─────────────────────────────────────────
     const navToggle = document.getElementById('navToggle');
     const navMenu = document.getElementById('navMenu');
+    const mobileNavQuery = window.matchMedia('(max-width: 992px)');
+
+    const setMobileMenuState = (open) => {
+        navMenu.classList.toggle('open', open);
+        navToggle.classList.toggle('open', open);
+        navToggle.setAttribute('aria-expanded', String(open));
+        navMenu.inert = mobileNavQuery.matches ? !open : false;
+    };
+
+    const syncMobileMenuInert = () => {
+        if (mobileNavQuery.matches) {
+            navMenu.inert = !navMenu.classList.contains('open');
+        } else {
+            setMobileMenuState(false);
+            navMenu.inert = false;
+        }
+    };
+
+    syncMobileMenuInert();
+    mobileNavQuery.addEventListener('change', syncMobileMenuInert);
 
     navToggle.addEventListener('click', () => {
-        const isOpen = navMenu.classList.toggle('open');
-        navToggle.classList.toggle('open', isOpen);
-        navToggle.setAttribute('aria-expanded', String(isOpen));
+        const nextOpen = !navMenu.classList.contains('open');
+        setMobileMenuState(nextOpen);
     });
 
     // Close menu when a link is clicked
     navMenu.querySelectorAll('.nav-link').forEach(link => {
         link.addEventListener('click', () => {
-            navMenu.classList.remove('open');
-            navToggle.classList.remove('open');
-            navToggle.setAttribute('aria-expanded', 'false');
+            setMobileMenuState(false);
         });
     });
 
+    // Close menu with Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navMenu.classList.contains('open')) {
+            setMobileMenuState(false);
+            navToggle.focus();
+        }
+    });
+
     // ── 4. COPY EMAIL ──────────────────────────────────────────
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    let toastTimer = null;
+
     window.copyEmail = () => {
         const emailEl = document.getElementById('email-display');
         if (!emailEl) return;
@@ -76,11 +104,16 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
+    if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', window.copyEmail);
+    }
+
     function showToast() {
         const toast = document.getElementById('emailToast');
         if (!toast) return;
         toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 3000);
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
     }
 
     // ── 5. PROJECT CARDS: Subtle 3D Tilt (Desktop only, max ±3deg) ──
@@ -577,7 +610,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
 
             <div class="gallery-footer">
-                <div class="gallery-dots" id="galleryDots" role="tablist" aria-label="Pilih foto dokumentasi">
+                <div class="gallery-dots" id="galleryDots" role="group" aria-label="Pilih foto dokumentasi">
                     ${dotsHtml}
                 </div>
                 <p class="gallery-caption" id="galleryCaption">${currentPhoto.caption || 'Dokumentasi Proyek'}</p>
@@ -709,7 +742,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         storyCol.innerHTML = `
             <span class="detail-num-tag">${data.number}</span>
-            <h1 class="detail-title" id="detailTitle">${data.title}</h1>
+            <h2 class="detail-title" id="detailTitle">${data.title}</h2>
 
             <div class="detail-meta-bar">
                 <div class="detail-meta-item">
@@ -762,6 +795,13 @@ document.addEventListener('DOMContentLoaded', () => {
         renderGallery(data, 0);
     };
 
+    const setPageBackgroundInert = (isInert) => {
+        const regions = document.querySelectorAll('header.navbar, main, footer.site-footer');
+        regions.forEach((el) => {
+            el.inert = isInert;
+        });
+    };
+
     const openProjectDetail = (projectId, triggeringCard) => {
         const data = PROJECT_DETAILS[projectId];
         if (!data || !overlay) return;
@@ -776,6 +816,7 @@ document.addEventListener('DOMContentLoaded', () => {
         overlay.scrollTop = 0;
         if (storyCol) storyCol.scrollTop = 0;
 
+        setPageBackgroundInert(true);
         overlay.classList.add('active');
         overlay.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
@@ -791,6 +832,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         overlay.classList.remove('active');
         overlay.setAttribute('aria-hidden', 'true');
+        setPageBackgroundInert(false);
         document.body.style.overflow = '';
 
         currentProjectId = null;

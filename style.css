@@ -29,7 +29,7 @@
     /* Text */
     --text-primary: #f0e8d0;
     --text-secondary: #b8a878;
-    --text-muted: #7a6e58;
+    --text-muted: #9c9078;
     --text-gold: var(--gold-bright);
 
     /* Borders */
@@ -52,7 +52,12 @@
     /* Motion */
     --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
-    --transition: all 0.4s var(--ease-smooth);
+    --transition: color 0.35s var(--ease-smooth),
+        background-color 0.35s var(--ease-smooth),
+        border-color 0.35s var(--ease-smooth),
+        box-shadow 0.35s var(--ease-smooth),
+        transform 0.35s var(--ease-smooth),
+        opacity 0.35s var(--ease-smooth);
 }
 
 /* ── 2. RESET & BASE ────────────────────────────────────────── */
@@ -67,6 +72,7 @@
 html {
     scroll-behavior: smooth;
     font-size: 16px;
+    overflow-x: clip;
 }
 
 body {
@@ -141,11 +147,46 @@ img {
 
 /* Ensure all content sits above background */
 header,
+main,
 section,
 footer,
 .toast {
     position: relative;
     z-index: 1;
+}
+
+/* Accessibility utilities & focus indicators */
+.visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+    position: fixed;
+    top: 12px;
+    left: 16px;
+    z-index: 10000;
+    padding: 10px 18px;
+    border-radius: 50px;
+    background: var(--navy-deep);
+    border: 2px solid var(--gold-bright);
+    color: var(--gold-near-white);
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: var(--shadow-md);
+}
+
+:where(a:any-link, button, [tabindex]):focus-visible {
+    outline: 2px solid var(--gold-bright);
+    outline-offset: 3px;
 }
 
 /* ── 6. NAVBAR ──────────────────────────────────────────────── */
@@ -574,6 +615,7 @@ footer,
 .section-experience,
 .section-skills,
 .section-projects,
+.section-rate-card,
 .section-contact {
     padding: 100px 0;
     position: relative;
@@ -581,7 +623,8 @@ footer,
 
 /* Continuous navy canvas — subtle tone shift for mid sections, NO hard white edges */
 .section-about::before,
-.section-skills::before {
+.section-skills::before,
+.section-rate-card::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -659,6 +702,10 @@ footer,
     color: var(--gold-warm);
     display: block;
     margin-bottom: 16px;
+}
+
+.card-label--pale {
+    color: var(--gold-pale);
 }
 
 .about-card-heading {
@@ -821,15 +868,6 @@ footer,
     font-weight: 600;
     color: var(--text-primary);
     margin-bottom: 6px;
-}
-
-.timeline-org {
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--text-secondary);
-    display: block;
-    margin-bottom: 14px;
-    letter-spacing: 0.05em;
 }
 
 .timeline-desc {
@@ -1328,6 +1366,95 @@ footer,
     }
 }
 
+/* ── 12B. RATE CARD SECTION ─────────────────────────────────── */
+.rate-card-list {
+    max-width: 820px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.rate-card-group {
+    background: var(--navy-card);
+    border: 1px solid var(--border-gold);
+    border-radius: var(--radius-md);
+    padding: 30px 36px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: var(--transition);
+}
+
+.rate-card-group:hover {
+    border-color: rgba(240, 200, 80, 0.38);
+    box-shadow: var(--shadow-gold);
+}
+
+.rate-card-category {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem;
+    font-weight: 600;
+    color: var(--gold-pale);
+    line-height: 1.25;
+    margin-bottom: 18px;
+}
+
+.rate-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.rate-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.rate-table thead th {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-align: left;
+    padding: 12px 12px 14px 0;
+    border-bottom: 1px solid rgba(200, 146, 12, 0.28);
+}
+
+.rate-table thead th.rate-col-price {
+    text-align: right;
+    padding: 12px 0 14px 12px;
+}
+
+.rate-table tbody th,
+.rate-table tbody td {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.rate-table tbody tr:last-child th,
+.rate-table tbody tr:last-child td {
+    border-bottom: none;
+    padding-bottom: 4px;
+}
+
+.rate-table tbody th {
+    font-weight: 400;
+    color: var(--text-primary);
+    text-align: left;
+    padding-right: 16px;
+}
+
+.rate-table tbody td.rate-col-price {
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--gold-pale);
+    text-align: right;
+    white-space: nowrap;
+    padding-left: 16px;
+}
+
 /* ── 13. CONTACT SECTION ────────────────────────────────────── */
 .section-contact {
     background: transparent;
@@ -1417,6 +1544,18 @@ footer,
     margin-bottom: 4px;
 }
 
+.contact-icon--wa {
+    color: #4ade80;
+}
+
+.contact-icon--email {
+    color: var(--gold-warm);
+}
+
+.contact-icon--ig {
+    color: #f472b6;
+}
+
 .contact-label {
     font-size: 0.68rem;
     font-weight: 800;
@@ -1430,6 +1569,7 @@ footer,
     font-size: 0.98rem;
     font-weight: 700;
     color: var(--text-primary);
+    word-break: break-word;
 }
 
 .contact-cta {
@@ -1440,6 +1580,50 @@ footer,
     align-items: center;
     gap: 7px;
     margin-top: 4px;
+    transition: color 0.25s ease;
+}
+
+.contact-cta:hover {
+    color: var(--gold-bright);
+}
+
+.contact-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.contact-actions .contact-cta {
+    margin-top: 0;
+}
+
+.contact-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    min-block-size: 28px;
+    border-radius: 50px;
+    background: rgba(200, 146, 12, 0.1);
+    border: 1px solid var(--border-gold);
+    color: var(--gold-pale);
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.contact-copy-btn:hover {
+    background: rgba(200, 146, 12, 0.2);
+    border-color: var(--gold-bright);
+    color: var(--gold-near-white);
+}
+
+.toast-icon {
+    color: #6ee7b7;
 }
 
 /* ── 14. FOOTER ─────────────────────────────────────────────── */
@@ -1543,7 +1727,7 @@ footer,
     .nav-menu {
         position: fixed;
         top: 64px;
-        right: -100%;
+        right: 0;
         width: 80%;
         max-width: 300px;
         background: rgba(8, 14, 31, 0.97);
@@ -1555,11 +1739,14 @@ footer,
         gap: 0;
         padding: 28px 0;
         height: calc(100svh - 64px);
-        transition: right 0.4s var(--ease-smooth);
+        transform: translateX(100%);
+        visibility: hidden;
+        transition: transform 0.4s var(--ease-smooth), visibility 0.4s ease;
     }
 
     .nav-menu.open {
-        right: 0;
+        transform: translateX(0);
+        visibility: visible;
     }
 
     .nav-menu li {
@@ -1655,8 +1842,19 @@ footer,
     .section-experience,
     .section-skills,
     .section-projects,
+    .section-rate-card,
     .section-contact {
         padding: 72px 0;
+    }
+
+    .rate-card-group {
+        padding: 24px 20px;
+    }
+
+    .rate-table thead th,
+    .rate-table tbody th,
+    .rate-table tbody td {
+        font-size: 0.9rem;
     }
 }
 
@@ -2533,7 +2731,18 @@ footer,
 
 /* Accessibility: Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 
+    .eyebrow-dot,
+    .eyebrow-dot--green,
+    .scroll-line {
+        animation: none !important;
+    }
+
+    .nav-menu,
+    .hamburger-line,
     .project-detail-overlay,
     .project-detail-sheet,
     .detail-back-btn,
@@ -2543,6 +2752,10 @@ footer,
     .gallery-dot {
         transform: none !important;
         transition: opacity 0.2s ease, visibility 0.2s ease !important;
+    }
+
+    .nav-menu.open {
+        transform: none !important;
     }
 
     .gallery-image-wrap,

@@ -23,6 +23,7 @@
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link visually-hidden">Lewati ke konten utama</a>
 
     <!-- ═══════════════════════════════════════════════
          FLOWING GOLD BACKGROUND — SVG Strands
@@ -192,6 +193,7 @@
         </div>
     </header>
 
+    <main id="main-content" tabindex="-1">
     <!-- ═══════════════════════════════════════════════
          HERO SECTION
     ═══════════════════════════════════════════════ -->
@@ -217,7 +219,7 @@
             </div>
 
             <p class="hero-bio" id="hero-bio">
-                Merancang momen yang berkesan — dari panggung hingga balik layar.<br>
+                Merancang momen yang berkesan dari panggung hingga balik layar.<br>
                 Siswa kreatif yang berdedikasi membangun pengalaman event yang profesional &amp; berkarakter.
             </p>
 
@@ -278,9 +280,9 @@
                 </div>
 
                 <div class="about-card about-accent" id="about-card-accent">
-                    <span class="card-label" style="color: var(--gold-pale);">Filosofi</span>
+                    <span class="card-label card-label--pale">Filosofi</span>
                     <blockquote class="about-quote" id="about-quote">
-                        "Setiap panggung adalah kesempatan — setiap event adalah karya."
+                        "Setiap panggung adalah kesempatan, setiap event adalah karya."
                     </blockquote>
                     <p class="about-accent-body">
                         Profesionalisme bukan hanya soal tampilan, tetapi tentang mempersiapkan setiap detail
@@ -662,6 +664,107 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════
+         RATE CARD SECTION
+    ═══════════════════════════════════════════════ -->
+    <section id="rate-card" class="section-rate-card" aria-labelledby="rate-card-title">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag" id="rate-card-tag">Layanan &amp; Tarif</span>
+                <h2 class="section-title" id="rate-card-title">Rate Card</h2>
+            </div>
+
+            <div class="rate-card-list">
+                <!-- 1. Master of Ceremony (MC) -->
+                <div class="rate-card-group" id="rate-card-mc">
+                    <h3 class="rate-card-category" id="rate-cat-mc">1. Master of Ceremony (MC)</h3>
+                    <div class="rate-table-wrap">
+                        <table class="rate-table" aria-labelledby="rate-cat-mc">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Jenis Layanan</th>
+                                    <th scope="col" class="rate-col-price">Harga</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">MC Formal</th>
+                                    <td class="rate-col-price">Rp250.000</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">MC Semi Formal</th>
+                                    <td class="rate-col-price">Rp300.000</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">MC Nonformal</th>
+                                    <td class="rate-col-price">Rp400.000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 2. Event Planning -->
+                <div class="rate-card-group" id="rate-card-planning">
+                    <h3 class="rate-card-category" id="rate-cat-planning">2. Event Planning</h3>
+                    <div class="rate-table-wrap">
+                        <table class="rate-table" aria-labelledby="rate-cat-planning">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Paket Layanan</th>
+                                    <th scope="col" class="rate-col-price">Harga</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Basic Planning</th>
+                                    <td class="rate-col-price">Rp480.000</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Standard Planning</th>
+                                    <td class="rate-col-price">Rp600.000</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Comprehensive Planning</th>
+                                    <td class="rate-col-price">Rp780.000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 3. Event Management -->
+                <div class="rate-card-group" id="rate-card-management">
+                    <h3 class="rate-card-category" id="rate-cat-management">3. Event Management</h3>
+                    <div class="rate-table-wrap">
+                        <table class="rate-table" aria-labelledby="rate-cat-management">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Paket Layanan</th>
+                                    <th scope="col" class="rate-col-price">Harga</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Event Coordinator</th>
+                                    <td class="rate-col-price">Rp480.000</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Event Management</th>
+                                    <td class="rate-col-price">Rp600.000</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Full Event Management</th>
+                                    <td class="rate-col-price">Rp780.000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════
          CONTACT / CLOSING SECTION
     ═══════════════════════════════════════════════ -->
     <section id="contact" class="section-contact">
@@ -678,33 +781,41 @@
                 <div class="contact-cards" id="contact-cards">
                     <a href="https://wa.me/6282192019618" target="_blank" rel="noopener" class="contact-card"
                         id="contact-wa">
-                        <i class="fa-brands fa-whatsapp contact-icon" style="color: #4ade80;"></i>
+                        <i class="fa-brands fa-whatsapp contact-icon contact-icon--wa" aria-hidden="true"></i>
                         <span class="contact-label">WhatsApp</span>
                         <span class="contact-value">0821-9201-9618</span>
                         <span class="contact-cta">Buka Chat <i
-                                class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                                class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
                     </a>
 
-                    <a href="mailto:naufalmirzanugraha@gmail.com" class="contact-card" id="contact-email">
-                        <i class="fa-solid fa-envelope contact-icon" style="color: var(--gold-warm);"></i>
+                    <div class="contact-card contact-card--email" id="contact-email">
+                        <i class="fa-solid fa-envelope contact-icon contact-icon--email" aria-hidden="true"></i>
                         <span class="contact-label">Email</span>
                         <span class="contact-value" id="email-display">naufalmirzanugraha@gmail.com</span>
-                        <span class="contact-cta">Kirim Email <i
-                                class="fa-solid fa-arrow-up-right-from-square"></i></span>
-                    </a>
+                        <div class="contact-actions">
+                            <a href="mailto:naufalmirzanugraha@gmail.com" class="contact-cta">
+                                Kirim Email <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            </a>
+                            <button type="button" class="contact-copy-btn" id="copyEmailBtn"
+                                aria-label="Salin alamat email ke clipboard">
+                                <i class="fa-regular fa-copy" aria-hidden="true"></i> Salin
+                            </button>
+                        </div>
+                    </div>
 
                     <a href="https://instagram.com/na_mirzaa" target="_blank" rel="noopener" class="contact-card"
                         id="contact-ig">
-                        <i class="fa-brands fa-instagram contact-icon" style="color: #f472b6;"></i>
+                        <i class="fa-brands fa-instagram contact-icon contact-icon--ig" aria-hidden="true"></i>
                         <span class="contact-label">Instagram</span>
                         <span class="contact-value">@na_mirzaa</span>
                         <span class="contact-cta">Lihat Profil <i
-                                class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                                class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
                     </a>
                 </div>
             </div>
         </div>
     </section>
+    </main>
 
     <!-- ═══════════════════════════════════════════════
          FOOTER
@@ -766,8 +877,8 @@
     </div>
 
     <!-- Toast Notification -->
-    <div class="toast" id="emailToast" role="alert" aria-live="polite">
-        <i class="fa-solid fa-circle-check" style="color: #6ee7b7;"></i>
+    <div class="toast" id="emailToast" role="status" aria-live="polite">
+        <i class="fa-solid fa-circle-check toast-icon" aria-hidden="true"></i>
         <span>Email berhasil disalin ke clipboard!</span>
     </div>
 
