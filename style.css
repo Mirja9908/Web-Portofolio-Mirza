@@ -71,6 +71,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 76px;
     font-size: 16px;
     overflow-x: clip;
 }
@@ -80,7 +81,7 @@ body {
     background-color: var(--navy-deep);
     color: var(--text-primary);
     line-height: 1.7;
-    overflow-x: hidden;
+    overflow-x: clip;
     position: relative;
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
